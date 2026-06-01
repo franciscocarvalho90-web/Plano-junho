@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Plano Jun">
+<title>Plano Financeiro — Junho 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --verde:#1D9E75;--verde-clr:#E1F5EE;--verde-esc:#085041;
+  --verm:#E24B4A;--verm-clr:#FCEBEB;--verm-esc:#A32D2D;
+  --amber:#BA7517;--amber-clr:#FAEEDA;--amber-esc:#854F0B;
+  --azul:#185FA5;--azul-clr:#E6F1FB;--azul-esc:#0C447C;
+  --cinza:#888780;--cinza-clr:#F1EFE8;--cinza-esc:#444441;
+  --bg:#F7F6F2;--card:#FFFFFF;--txt:#1a1a18;--txt2:#666660;
+  --brd:#E0DDD6;--radius:12px;--radius-sm:8px;
+}
+html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--txt);font-size:15px}
+
+/* NAV TABS */
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:100}
+.tab{flex:1;padding:12px 4px;text-align:center;font-size:11px;font-weight:500;color:var(--txt2);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab.active{color:var(--verde);border-bottom-color:var(--verde)}
+.tab i{display:block;font-size:20px;margin-bottom:2px}
+
+/* PAGES */
+.page{display:none;padding:16px;max-width:480px;margin:0 auto;padding-bottom:24px}
+.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--brd);padding:16px;margin-bottom:12px}
+.card-title{font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+
+/* METRIC GRID */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--cinza-clr);border-radius:var(--radius-sm);padding:12px}
+.kpi .lbl{font-size:11px;color:var(--txt2);margin-bottom:3px}
+.kpi .val{font-size:22px;font-weight:600}
+
+/* ALERT */
+.alert{border-radius:var(--radius-sm);padding:12px 14px;font-size:14px;font-weight:500;margin-bottom:10px;line-height:1.4}
+.alert-ok{background:var(--verde-clr);color:var(--verde-esc)}
+.alert-warn{background:var(--amber-clr);color:var(--amber-esc)}
+.alert-red{background:var(--verm-clr);color:var(--verm-esc)}
+.alert-neu{background:var(--cinza-clr);color:var(--txt2)}
+
+/* FORM */
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;color:var(--txt2);margin-bottom:5px;font-weight:500}
+.form-group input,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--brd);border-radius:var(--radius-sm);font-size:16px;background:var(--card);color:var(--txt);appearance:none;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--verde)}
+
+/* BUTTON */
+.btn{width:100%;padding:14px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;cursor:pointer;border:none;transition:opacity .15s}
+.btn:active{opacity:.8}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--brd);color:var(--txt)}
+
+/* PROGRESS */
+.prog-wrap{margin:8px 0}
+.prog-head{display:flex;justify-content:space-between;font-size:12px;color:var(--txt2);margin-bottom:4px}
+.prog-bar{height:7px;background:var(--cinza-clr);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s ease}
+
+/* ROWS */
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--cinza-clr);font-size:13px}
+.row:last-child{border-bottom:none}
+.row .lbl{color:var(--txt2)}
+.row .val{font-weight:600;color:var(--txt)}
+
+/* PILL */
+.pill{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+.pill-ok{background:var(--verde-clr);color:var(--verde-esc)}
+.pill-warn{background:var(--amber-clr);color:var(--amber-esc)}
+.pill-red{background:var(--verm-clr);color:var(--verm-esc)}
+.pill-neu{background:var(--cinza-clr);color:var(--txt2)}
+
+/* LISTA DIAS */
+.dia-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--cinza-clr);font-size:13px}
+.dia-item:last-child{border-bottom:none}
+.dia-badge{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.dia-info{flex:1}
+.dia-data{font-weight:600;font-size:12px}
+.dia-desc{font-size:11px;color:var(--txt2);margin-top:1px}
+.dia-val{text-align:right}
+.dia-uber{font-weight:600;font-size:13px}
+.dia-saldo{font-size:11px}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a1a18;color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* HEADER INFO */
+.page-header{margin-bottom:16px}
+.page-header h1{font-size:20px;font-weight:700;color:var(--txt)}
+.page-header p{font-size:13px;color:var(--txt2);margin-top:3px}
+
+/* CHART WRAPPER */
+.chart-wrap{position:relative;width:100%;height:180px;margin:8px 0}
+
+/* SECTION LABEL */
+.section-lbl{font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+
+/* RESET BTN */
+.danger-zone{margin-top:24px;padding-top:16px;border-top:1px solid var(--brd)}
+</style>
+</head>
+<body>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="goTab('home')" id="tab-home">
+    <i>📊</i>Hoje
+  </button>
+  <button class="tab" onclick="goTab('historico')" id="tab-historico">
+    <i>📅</i>Histórico
+  </button>
+  <button class="tab" onclick="goTab('contas')" id="tab-contas">
+    <i>✅</i>Contas
+  </button>
+  <button class="tab" onclick="goTab('graficos')" id="tab-graficos">
+    <i>📈</i>Gráficos
+  </button>
+</div>
+
+<!-- PAGE: HOME -->
+<div class="page active" id="page-home">
+
+  <div class="page-header">
+    <h1 id="saudacao">Bom dia, Chico</h1>
+    <p id="subtitulo">Registre o dia de hoje</p>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Caixa atual</div>
+      <div class="val" id="kpi-caixa" style="color:var(--verde)">R$ 0</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Dias restantes</div>
+      <div class="val" id="kpi-dias-rest">31</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Entrou no mês</div>
+      <div class="val" id="kpi-entrou">R$ 0</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Saiu no mês</div>
+      <div class="val" id="kpi-saiu" style="color:var(--verm)">R$ 0</div>
+    </div>
+  </div>
+
+  <!-- Alerta -->
+  <div class="alert alert-neu" id="alerta-geral">Registre o primeiro dia para ver seus indicadores.</div>
+
+  <!-- Próxima conta -->
+  <div class="card" id="card-proxima" style="display:none">
+    <div class="card-title">Próxima conta</div>
+    <div id="proxima-info"></div>
+  </div>
+
+  <!-- Formulário -->
+  <div class="card">
+    <div class="card-title">Lançar dia</div>
+    <div class="form-group">
+      <label>Data</label>
+      <select id="sel-dia"></select>
+    </div>
+    <div class="form-group">
+      <label>Uber — quanto entrou hoje (R$)</label>
+      <input type="number" id="inp-uber" placeholder="0" inputmode="numeric" min="0">
+    </div>
+    <div class="form-group">
+      <label>Essenciais — bebê, compras, remédio (R$)</label>
+      <input type="number" id="inp-ess" placeholder="0" inputmode="numeric" min="0">
+    </div>
+    <div class="form-group">
+      <label>Contas pagas hoje (R$)</label>
+      <input type="number" id="inp-contas" placeholder="0" inputmode="numeric" min="0">
+    </div>
+
+    <!-- Preview em tempo real -->
+    <div id="preview-wrap" style="display:none;margin-bottom:12px">
+      <div class="alert" id="preview-alert"></div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span>Meta do dia</span><span id="preview-pct">0%</span></div>
+        <div class="prog-bar"><div class="prog-fill" id="preview-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <button class="btn btn-verde" onclick="registrar()">Registrar dia</button>
+  </div>
+
+</div>
+
+<!-- PAGE: HISTÓRICO -->
+<div class="page" id="page-historico">
+  <div class="page-header">
+    <h1>Histórico</h1>
+    <p>Todos os dias lançados</p>
+  </div>
+  <div class="card">
+    <div id="lista-historico"><p style="color:var(--txt2);font-size:13px;text-align:center;padding:20px 0">Nenhum dia registrado ainda.</p></div>
+  </div>
+</div>
+
+<!-- PAGE: CONTAS -->
+<div class="page" id="page-contas">
+  <div class="page-header">
+    <h1>Contas de junho</h1>
+    <p>Marque conforme pagar</p>
+  </div>
+
+  <div class="section-lbl">Dívidas atrasadas — quitar em junho</div>
+  <div class="card" id="lista-atrasadas"></div>
+
+  <div class="section-lbl">Contas correntes</div>
+  <div class="card" id="lista-correntes"></div>
+
+  <div class="section-lbl">Progresso das metas</div>
+  <div class="card" id="metas-progresso"></div>
+</div>
+
+<!-- PAGE: GRÁFICOS -->
+<div class="page" id="page-graficos">
+  <div class="page-header">
+    <h1>Gráficos</h1>
+    <p>Evolução do mês</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Evolução do caixa</div>
+    <div style="display:flex;gap:12px;margin-bottom:8px">
+      <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt2)"><span style="width:20px;height:2px;background:var(--brd);display:inline-block;border-top:2px dashed var(--cinza)"></span>Planejado</span>
+      <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt2)"><span style="width:20px;height:2px;background:var(--verde);display:inline-block"></span>Real</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chart-caixa" role="img" aria-label="Evolução do caixa ao longo de junho">Gráfico de evolução do caixa.</canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Entradas vs saídas por semana</div>
+    <div style="display:flex;gap:12px;margin-bottom:8px">
+      <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt2)"><span style="width:10px;height:10px;border-radius:2px;background:#5DCAA5;display:inline-block"></span>Entradas</span>
+      <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt2)"><span style="width:10px;height:10px;border-radius:2px;background:#F09595;display:inline-block"></span>Saídas</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chart-sem" role="img" aria-label="Comparativo semanal de entradas e saídas">Gráfico semanal.</canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Resumo do mês</div>
+    <div id="resumo-mes"></div>
+    <div class="danger-zone">
+      <button class="btn btn-outline" onclick="resetarDados()" style="font-size:13px;color:var(--verm);border-color:var(--verm)">Apagar todos os dados</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DIAS=[
+  {d:"31/mai",dia:"Dom",meta:175,contas_prev:90,desc:"Trabalha 18h30–22h"},
+  {d:"01/jun",dia:"Seg",meta:350,contas_prev:0,desc:"Dia cheio"},
+  {d:"02/jun",dia:"Ter",meta:350,contas_prev:0,desc:"Dia cheio"},
+  {d:"03/jun",dia:"Qua",meta:350,contas_prev:1080,desc:"Paga plano de saúde"},
+  {d:"04/jun",dia:"Qui",meta:350,contas_prev:0,desc:"Acumula para dia 10"},
+  {d:"05/jun",dia:"Sex",meta:350,contas_prev:0,desc:"Acumula para dia 10"},
+  {d:"06/jun",dia:"Sáb",meta:230,contas_prev:0,desc:"Acumula para dia 10"},
+  {d:"07/jun",dia:"Dom",meta:0,contas_prev:0,desc:"Folga"},
+  {d:"08/jun",dia:"Seg",meta:350,contas_prev:0,desc:"Acumula para dia 10"},
+  {d:"09/jun",dia:"Ter",meta:350,contas_prev:0,desc:"Acumula para dia 10"},
+  {d:"10/jun",dia:"Qua",meta:350,contas_prev:2035,desc:"Paga colégio + Clara + garagem"},
+  {d:"11/jun",dia:"Qui",meta:350,contas_prev:0,desc:"Acumula para cartão"},
+  {d:"12/jun",dia:"Sex",meta:350,contas_prev:0,desc:"Acumula para cartão"},
+  {d:"13/jun",dia:"Sáb",meta:230,contas_prev:900,desc:"Paga cartão"},
+  {d:"14/jun",dia:"Dom",meta:0,contas_prev:0,desc:"Folga"},
+  {d:"15/jun",dia:"Seg",meta:350,contas_prev:370,desc:"Paga seguro"},
+  {d:"16/jun",dia:"Ter",meta:350,contas_prev:160,desc:"Paga internet"},
+  {d:"17/jun",dia:"Qua",meta:350,contas_prev:0,desc:"Acumula plano junho"},
+  {d:"18/jun",dia:"Qui",meta:350,contas_prev:0,desc:"Acumula plano junho"},
+  {d:"19/jun",dia:"Sex",meta:350,contas_prev:0,desc:"Acumula plano junho"},
+  {d:"20/jun",dia:"Sáb",meta:230,contas_prev:800,desc:"Paga plano saúde junho"},
+  {d:"21/jun",dia:"Dom",meta:0,contas_prev:0,desc:"Folga"},
+  {d:"22/jun",dia:"Seg",meta:350,contas_prev:0,desc:"Acumula Clara restante"},
+  {d:"23/jun",dia:"Ter",meta:350,contas_prev:0,desc:"Acumula Clara restante"},
+  {d:"24/jun",dia:"Qua",meta:350,contas_prev:1730,desc:"Paga Clara + gás"},
+  {d:"25/jun",dia:"Qui",meta:350,contas_prev:155,desc:"Clara 100% quitada!"},
+  {d:"26/jun",dia:"Sex",meta:350,contas_prev:0,desc:"Acumula luz"},
+  {d:"27/jun",dia:"Sáb",meta:230,contas_prev:0,desc:"Acumula luz"},
+  {d:"28/jun",dia:"Dom",meta:0,contas_prev:0,desc:"Folga"},
+  {d:"29/jun",dia:"Seg",meta:350,contas_prev:350,desc:"Paga luz"},
+  {d:"30/jun",dia:"Ter",meta:350,contas_prev:0,desc:"Fim de junho!"},
+];
+
+const CONTAS_ATRASADAS=[
+  {nome:"Plano saúde (maio)",val:1080,prazo:"03/jun"},
+  {nome:"Colégio Lucca",val:1100,prazo:"10/jun"},
+  {nome:"Garagem",val:200,prazo:"10/jun"},
+  {nome:"Clara — 1ª parte",val:735,prazo:"10/jun"},
+  {nome:"Cartão",val:900,prazo:"13/jun"},
+  {nome:"Seguro",val:370,prazo:"15/jun"},
+  {nome:"Internet",val:160,prazo:"16/jun"},
+  {nome:"Clara — 2ª parte",val:1610,prazo:"24/jun"},
+  {nome:"Clara — final",val:155,prazo:"25/jun"},
+];
+const CONTAS_CORRENTES=[
+  {nome:"Plano saúde (junho)",val:800,prazo:"20/jun"},
+  {nome:"Gás",val:120,prazo:"24/jun"},
+  {nome:"Luz",val:350,prazo:"29/jun"},
+  {nome:"Ração dogs",val:200,prazo:"mês"},
+  {nome:"Remédio dogs",val:140,prazo:"mês"},
+  {nome:"Jornal",val:40,prazo:"mês"},
+  {nome:"TV a cabo",val:35,prazo:"mês"},
+];
+
+const METAS_PROG=[
+  {nome:"Plano saúde",total:1080,diasPara:3},
+  {nome:"Colégio + Garagem + Clara",total:2035,diasPara:10},
+  {nome:"Cartão",total:900,diasPara:13},
+  {nome:"Seguro + Internet",total:530,diasPara:16},
+  {nome:"Plano junho",total:800,diasPara:20},
+  {nome:"Clara quitada",total:1765,diasPara:25},
+  {nome:"Luz",total:350,diasPara:29},
+];
+
+function fmt(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function saveData(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function loadData(key,def){try{const v=localStorage.getItem(key);return v?JSON.parse(v):def}catch(e){return def}}
+
+let registros=loadData('registros_jun26',Array(31).fill(null));
+let contasPagas=loadData('contas_pagas_jun26',{});
+
+function calcCaixas(){
+  let c=0;
+  return registros.map(r=>{if(r)c+=r.uber-r.ess-r.contas;return c;});
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+function saudacao(){
+  const h=new Date().getHours();
+  if(h<12)return'Bom dia, Chico';
+  if(h<18)return'Boa tarde, Chico';
+  return'Boa noite, Chico';
+}
+
+function goTab(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='graficos')renderGraficos();
+  if(name==='historico')renderHistorico();
+  if(name==='contas')renderContas();
+}
+
+function buildSelect(){
+  const sel=document.getElementById('sel-dia');
+  sel.innerHTML='';
+  DIAS.forEach((d,i)=>{
+    const opt=document.createElement('option');
+    opt.value=i;
+    opt.textContent=d.d+' ('+d.dia+')';
+    if(registros[i])opt.textContent+=' ✓';
+    sel.appendChild(opt);
+  });
+  const hoje=new Date();
+  const diaHoje=hoje.getDate();
+  const mesHoje=hoje.getMonth();
+  if(mesHoje===4&&diaHoje===31)sel.value=0;
+  else if(mesHoje===5&&diaHoje<=30)sel.value=Math.min(diaHoje,30);
+}
+
+function updateHome(){
+  document.getElementById('saudacao').textContent=saudacao();
+  const caixas=calcCaixas();
+  const caixa=caixas[caixas.length-1];
+  const totalUber=registros.reduce((s,r)=>s+(r?r.uber:0),0);
+  const totalSaiu=registros.reduce((s,r)=>s+(r?r.ess+r.contas:0),0);
+  const diasReg=registros.filter(r=>r!==null).length;
+  const diasRest=31-diasReg;
+
+  document.getElementById('kpi-caixa').textContent=fmt(caixa);
+  document.getElementById('kpi-caixa').style.color=caixa>=0?'var(--verde)':'var(--verm)';
+  document.getElementById('kpi-entrou').textContent=fmt(totalUber);
+  document.getElementById('kpi-saiu').textContent=fmt(totalSaiu);
+  document.getElementById('kpi-dias-rest').textContent=diasRest;
+  document.getElementById('subtitulo').textContent=diasReg>0?diasReg+' dia(s) registrado(s)':'Registre o primeiro dia';
+
+  // Alerta geral
+  const al=document.getElementById('alerta-geral');
+  if(diasReg===0){
+    al.textContent='Registre o primeiro dia para ver seus indicadores.';
+    al.className='alert alert-neu';
+  } else if(caixa<0){
+    al.textContent='Atenção: caixa negativo. Reduza gastos hoje.';
+    al.className='alert alert-red';
+  } else if(caixa<500){
+    al.textContent='Caixa baixo — cuidado com gastos extras esta semana.';
+    al.className='alert alert-warn';
+  } else {
+    al.textContent='No plano! Continue assim, Chico.';
+    al.className='alert alert-ok';
+  }
+
+  // Próxima conta
+  const proxCard=document.getElementById('card-proxima');
+  const proxInfo=document.getElementById('proxima-info');
+  const todasContas=[...CONTAS_ATRASADAS,...CONTAS_CORRENTES];
+  const nPagas=Object.keys(contasPagas).filter(k=>contasPagas[k]).length;
+  const prox=todasContas.find((_,i)=>!contasPagas[i]);
+  if(prox){
+    proxCard.style.display='block';
+    const precisa=prox.val;
+    const temAgora=caixa;
+    const ok=temAgora>=precisa;
+    proxInfo.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:15px;font-weight:600">${prox.nome}</span>
+        <span style="font-size:18px;font-weight:700;color:var(--verm)">${fmt(precisa)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--txt2);margin-bottom:8px">
+        <span>Prazo: ${prox.prazo}</span>
+        <span>Você tem: <strong style="color:${ok?'var(--verde)':'var(--verm)'}">${fmt(temAgora)}</strong></span>
+      </div>
+      <div class="pill ${ok?'pill-ok':'pill-red'}" style="font-size:12px">${ok?'Caixa suficiente para pagar':'Ainda falta '+fmt(precisa-temAgora)}</div>`;
+  } else {
+    proxCard.style.display='none';
+  }
+}
+
+function registrar(){
+  const idx=+document.getElementById('sel-dia').value;
+  const uber=Math.round(+document.getElementById('inp-uber').value||0);
+  const ess=Math.round(+document.getElementById('inp-ess').value||0);
+  const contas=Math.round(+document.getElementById('inp-contas').value||0);
+  registros[idx]={uber,ess,contas};
+  saveData('registros_jun26',registros);
+  document.getElementById('inp-uber').value='';
+  document.getElementById('inp-ess').value='';
+  document.getElementById('inp-contas').value='';
+  document.getElementById('preview-wrap').style.display='none';
+  buildSelect();
+  updateHome();
+  toast('Dia '+DIAS[idx].d+' registrado!');
+}
+
+function resetarDados(){
+  if(confirm('Apagar todos os dados registrados?')){
+    registros=Array(31).fill(null);
+    contasPagas={};
+    saveData('registros_jun26',registros);
+    saveData('contas_pagas_jun26',contasPagas);
+    buildSelect();
+    updateHome();
+    toast('Dados apagados.');
+  }
+}
+
+// Preview em tempo real
+['inp-uber','inp-ess','inp-contas'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    const idx=+document.getElementById('sel-dia').value;
+    const uber=+document.getElementById('inp-uber').value||0;
+    const ess=+document.getElementById('inp-ess').value||0;
+    const contas=+document.getElementById('inp-contas').value||0;
+    if(uber===0&&ess===0&&contas===0){document.getElementById('preview-wrap').style.display='none';return;}
+    document.getElementById('preview-wrap').style.display='block';
+    const meta=DIAS[idx].meta;
+    const saldo=uber-ess-contas;
+    const pct=meta>0?Math.min(100,Math.round(uber/meta*100)):100;
+    document.getElementById('preview-pct').textContent=pct+'%';
+    const bar=document.getElementById('preview-bar');
+    bar.style.width=pct+'%';
+    const cor=pct>=100?'var(--verde)':(pct>=70?'var(--amber)':'var(--verm)');
+    bar.style.background=cor;
+    const pal=document.getElementById('preview-alert');
+    if(DIAS[idx].dia==='Dom'&&idx!==0){pal.textContent='Dia de folga previsto.';pal.className='alert alert-neu';}
+    else if(pct>=100&&saldo>=0){pal.textContent='Meta batida! Bom trabalho.';pal.className='alert alert-ok';}
+    else if(pct>=80&&saldo>=0){pal.textContent='Quase lá — perto da meta do dia.';pal.className='alert alert-warn';}
+    else if(saldo<0){pal.textContent='Saídas maiores que entradas hoje!';pal.className='alert alert-red';}
+    else{pal.textContent='Continue, falta pouco para a meta.';pal.className='alert alert-warn';}
+  });
+});
+
+function renderHistorico(){
+  const wrap=document.getElementById('lista-historico');
+  const registrados=registros.map((r,i)=>({...r,idx:i})).filter(r=>r.uber!==undefined);
+  if(registrados.length===0){wrap.innerHTML='<p style="color:var(--txt2);font-size:13px;text-align:center;padding:20px 0">Nenhum dia registrado ainda.</p>';return;}
+  wrap.innerHTML=registrados.reverse().map(r=>{
+    const d=DIAS[r.idx];
+    const saldo=r.uber-r.ess-r.contas;
+    const ok=saldo>=0;
+    return`<div class="dia-item">
+      <div class="dia-badge" style="background:${ok?'var(--verde-clr)':'var(--verm-clr)'}">
+        <span style="color:${ok?'var(--verde-esc)':'var(--verm-esc)'};font-size:11px">${d.d.split('/')[0]}</span>
+      </div>
+      <div class="dia-info">
+        <div class="dia-data">${d.d} (${d.dia})</div>
+        <div class="dia-desc">${d.desc}</div>
+      </div>
+      <div class="dia-val">
+        <div class="dia-uber" style="color:var(--verde)">${fmt(r.uber)}</div>
+        <div class="dia-saldo" style="color:${ok?'var(--verde)':'var(--verm)'}">${ok?'+':'-'}${fmt(Math.abs(saldo))}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderContas(){
+  function buildLista(lista,wrapId,offset){
+    const wrap=document.getElementById(wrapId);
+    wrap.innerHTML=lista.map((c,i)=>{
+      const key=offset+i;
+      const pago=contasPagas[key]||false;
+      return`<div class="row">
+        <div style="display:flex;align-items:center;gap:10px;flex:1">
+          <input type="checkbox" id="chk-${key}" ${pago?'checked':''} onchange="toggleConta(${key})" style="width:18px;height:18px;accent-color:var(--verde);cursor:pointer">
+          <div>
+            <div style="font-size:13px;font-weight:600;${pago?'text-decoration:line-through;color:var(--txt2)':''}">${c.nome}</div>
+            <div style="font-size:11px;color:var(--txt2)">${c.prazo}</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:${pago?'var(--verde)':'var(--verm)'}">${fmt(c.val)}</div>
+          <div class="pill ${pago?'pill-ok':'pill-neu'}" style="font-size:10px;margin-top:2px">${pago?'Pago':'Pendente'}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  buildLista(CONTAS_ATRASADAS,'lista-atrasadas',0);
+  buildLista(CONTAS_CORRENTES,'lista-correntes',CONTAS_ATRASADAS.length);
+
+  const caixas=calcCaixas();
+  const wrap=document.getElementById('metas-progresso');
+  wrap.innerHTML=METAS_PROG.map(m=>{
+    const caixaAcum=caixas[m.diasPara-1]||0;
+    const pct=Math.min(100,Math.max(0,Math.round(caixaAcum/m.total*100)));
+    const cor=pct>=100?'var(--verde)':(pct>=60?'var(--amber)':'var(--verm)');
+    return`<div class="prog-wrap">
+      <div class="prog-head">
+        <span style="font-size:12px">${m.nome}</span>
+        <span style="color:${cor};font-weight:600">${pct}%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${cor}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleConta(key){
+  contasPagas[key]=document.getElementById('chk-'+key).checked;
+  saveData('contas_pagas_jun26',contasPagas);
+  renderContas();
+  toast(contasPagas[key]?'Conta marcada como paga!':'Conta desmarcada.');
+}
+
+let chartCaixa=null,chartSem=null;
+function renderGraficos(){
+  const caixas=calcCaixas();
+  const labels=DIAS.map(d=>d.d.replace('/jun','').replace('/mai','mai'));
+  const planejado=[];let cp=0;
+  DIAS.forEach(d=>{cp+=d.meta-d.contas_prev;planejado.push(cp);});
+  const real=caixas.map((v,i)=>registros[i]?v:null);
+
+  if(chartCaixa)chartCaixa.destroy();
+  chartCaixa=new Chart(document.getElementById('chart-caixa'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Planejado',data:planejado,borderColor:'#B4B2A9',borderDash:[5,5],borderWidth:1.5,pointRadius:0,tension:.3,fill:false},
+      {label:'Real',data:real,borderColor:'#1D9E75',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#1D9E75',tension:.3,fill:false,spanGaps:false},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{font:{size:9},maxTicksLimit:8,autoSkip:true,maxRotation:0},grid:{display:false}},
+        y:{ticks:{font:{size:9},callback:v=>'R$'+Math.round(v/1000)+'k'},grid:{color:'rgba(0,0,0,0.06)'}},
+      }
+    }
+  });
+
+  const semIdx=[[0,6],[7,13],[14,20],[21,30]];
+  const semUber=semIdx.map(([a,b])=>registros.slice(a,b+1).reduce((s,r)=>s+(r?r.uber:0),0));
+  const semSai=semIdx.map(([a,b])=>registros.slice(a,b+1).reduce((s,r)=>s+(r?r.ess+r.contas:0),0));
+
+  if(chartSem)chartSem.destroy();
+  chartSem=new Chart(document.getElementById('chart-sem'),{
+    type:'bar',
+    data:{labels:['Sem 1\n31/mai–06','Sem 2\n07–13','Sem 3\n14–20','Sem 4\n21–30'],
+      datasets:[
+        {label:'Entradas',data:semUber,backgroundColor:'#5DCAA5',borderRadius:6},
+        {label:'Saídas',data:semSai,backgroundColor:'#F09595',borderRadius:6},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{font:{size:10}},grid:{display:false}},
+        y:{ticks:{font:{size:9},callback:v=>'R$'+Math.round(v/1000)+'k'},grid:{color:'rgba(0,0,0,0.06)'}},
+      }
+    }
+  });
+
+  const totalUber=registros.reduce((s,r)=>s+(r?r.uber:0),0);
+  const totalEss=registros.reduce((s,r)=>s+(r?r.ess:0),0);
+  const totalContas=registros.reduce((s,r)=>s+(r?r.contas:0),0);
+  const caixaFinal=caixas[caixas.length-1];
+  document.getElementById('resumo-mes').innerHTML=`
+    <div class="row"><span class="lbl">Total Uber</span><span class="val" style="color:var(--verde)">${fmt(totalUber)}</span></div>
+    <div class="row"><span class="lbl">Essenciais gastos</span><span class="val" style="color:var(--amber)">${fmt(totalEss)}</span></div>
+    <div class="row"><span class="lbl">Contas pagas</span><span class="val" style="color:var(--verm)">${fmt(totalContas)}</span></div>
+    <div class="row"><span class="lbl">Saldo atual</span><span class="val" style="color:${caixaFinal>=0?'var(--verde)':'var(--verm)'}">${fmt(caixaFinal)}</span></div>
+    <div class="row"><span class="lbl">Dias registrados</span><span class="val">${registros.filter(r=>r!==null).length} de 31</span></div>`;
+}
+
+buildSelect();
+updateHome();
+</script>
+</body>
+</html>
